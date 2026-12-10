@@ -500,8 +500,15 @@ function MainPackagingBox({ containerRef, onDragChange, storyStateRef }) {
     }
 
     // 5. Smooth Zoomed Camera Tracking across Stage 1 -> Stage 2 -> Stage 3 -> Wall 1..3 -> Closed Contact
-    const closedCamZ = aspect < 0.8 ? 9.8 : 7.2;
-    const panelCamZ = aspect < 0.85 ? 2.85 : 2.15;
+    // Desktop/laptop (aspect >= 1.15) stays unchanged at 7.2 / 2.15; narrower phones pull back dynamically so box corners never clip.
+    const closedCamZ =
+      aspect < 1.15
+        ? Math.max(7.8, Math.min(16.8, 8.2 / Math.max(0.42, aspect)))
+        : 7.2;
+    const panelCamZ =
+      aspect < 1.0
+        ? Math.max(2.35, Math.min(3.15, 1.45 / Math.max(0.45, aspect)))
+        : 2.15;
 
     const targetCamZ =
       THREE.MathUtils.lerp(closedCamZ, panelCamZ, state.dielineUnfold) +
