@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <!-- Drop-in brand logo slot: replace this SVG with your designer's final JP Packaging vector logo -->
+  <g transform="translate(180, 74)">
+    <!-- Flanking tan trapezoid bars -->
+    <polygon points="-76,-22 -64,-29 -64,29 -76,22" fill="#c5a474" />
+    <polygon points="76,-22 64,-29 64,29 76,22" fill="#c5a474" />
+
+    <!-- Outer deep navy hexagon -->
+    <polygon
+      points="0,-58 54,-28 54,28 0,58 -54,28 -54,-28"
+      stroke="#0b2742"
+      stroke-width="6.5"
+      fill="none"
+      stroke-linejoin="round"
+    />
+
+    <!-- Isometric 3D cube core -->
+    <polygon points="0,-39 36,-19 0,0 -36,-19" fill="#0b2742" />
+    <polygon points="-36,-19 0,0 0,41 -36,21" fill="#103152" />
+    <polygon points="36,-19 0,0 0,41 36,21" fill="#0b2742" />
+
+    <!-- Cube creases -->
+    <polyline points="-36,-19 0,0 36,-19" stroke="#d5a46a" stroke-width="2.8" fill="none" />
+    <line x1="0" y1="0" x2="0" y2="41" stroke="#d5a46a" stroke-width="2.8" />
+
+    <!-- Isometric J and P -->
+    <text
+      x="-18"
+      y="20"
+      text-anchor="middle"
+      fill="#d5a46a"
+      font-size="25"
+      font-weight="800"
+      font-family="Segoe UI, Arial, sans-serif"
+    >J</text>
+    <text
+      x="18"
+      y="20"
+      text-anchor="middle"
+      fill="#d5a46a"
+      font-size="25"
+      font-weight="800"
+      font-family="Segoe UI, Arial, sans-serif"
+    >P</text>
+  </g>
+
+  <text
+    x="180"
+    y="174"
+    text-anchor="middle"
+    fill="#0b2742"
+    font-size="31"
+    font-weight="800"
+    letter-spacing="4"
+    font-family="Segoe UI, Arial, sans-serif"
+  >J P PACKAGING</text>
+
+  <text
+    x="180"
+    y="202"
+    text-anchor="middle"
+    fill="#6f5331"
+    font-size="14"
+    font-weight="700"
+    letter-spacing="3.5"
+    font-family="Segoe UI, Arial, sans-serif"
+  >WRAPPING THE FUTURE</text>
+</svg>

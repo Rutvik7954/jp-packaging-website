@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Local environment secrets (never commit to GitHub)
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Keep template tracked
+!.env.example
+
+# Editor & OS files
+.DS_Store
+*.log
