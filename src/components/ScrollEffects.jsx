@@ -53,9 +53,9 @@ function ScrollEffects({ children }) {
 
     const updateNavVisibility = () => {
       const st = ScrollTrigger.getById("dieline-story");
-      const next = st
-        ? st.progress >= 0.11
-        : window.scrollY > window.innerHeight * 0.55;
+      const progress = st ? st.progress : 0;
+      const next =
+        progress >= 0.11 || window.scrollY > window.innerHeight * 0.45;
       if (next !== pastHeroRef.current) {
         pastHeroRef.current = next;
         setShowFloatingNav(next);
@@ -138,34 +138,8 @@ function ScrollEffects({ children }) {
   const navigateHash = useCallback((href) => {
     const lenis = lenisRef.current;
     const masterSt = ScrollTrigger.getById("dieline-story");
-
-    if (!masterSt) {
-      if (href === "#home" || href === "#box" || href === "#top") {
-        if (lenis) {
-          lenis.scrollTo(0, { duration: 0.9, force: true });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        return;
-      }
-
-      const selector = href === "#contact" ? "#contact-stage" : href;
-      const targetEl = document.querySelector(selector);
-      if (targetEl) {
-        if (lenis) {
-          lenis.scrollTo(targetEl, { offset: -66, duration: 0.95, force: true });
-        } else {
-          const top = Math.max(
-            0,
-            window.scrollY + targetEl.getBoundingClientRect().top - 66
-          );
-          window.scrollTo({ top, behavior: "smooth" });
-        }
-        return;
-      }
-    }
-
     const targetFraction = DIELINE_SCROLL_TARGETS[href];
+
     let target = 0;
     if (typeof targetFraction === "number" && masterSt) {
       target =
