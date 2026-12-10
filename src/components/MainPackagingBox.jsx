@@ -503,7 +503,7 @@ function MainPackagingBox({ containerRef, onDragChange, storyStateRef }) {
     // Desktop/laptop (aspect >= 1.15) stays unchanged at 7.2 / 2.15; narrower phones pull back dynamically so box corners never clip.
     const closedCamZ =
       aspect < 1.15
-        ? Math.max(7.8, Math.min(16.8, 8.2 / Math.max(0.42, aspect)))
+        ? Math.max(7.8, Math.min(18.5, 8.2 / Math.max(0.42, aspect)))
         : 7.2;
     const panelCamZ =
       aspect < 1.0
