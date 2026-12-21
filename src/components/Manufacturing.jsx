@@ -2,12 +2,16 @@ import { useEffect, useState } from "react";
 import BrandLogo from "./BrandLogo";
 import Projects from "./Projects";
 import { SITE_DETAILS } from "../data/siteDetails";
+import { useActiveStage } from "./ScrollEffects";
 
 function Manufacturing() {
   const { facilities, plantGallery } = SITE_DETAILS;
   const [activeSlide, setActiveSlide] = useState(0);
+  const activeStage = useActiveStage();
+  const isManufacturingActive = activeStage === "manufacturing";
 
   useEffect(() => {
+    if (!isManufacturingActive) return undefined;
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -18,7 +22,7 @@ function Manufacturing() {
     }, 4200);
 
     return () => window.clearInterval(timer);
-  }, [plantGallery.length]);
+  }, [isManufacturingActive, plantGallery.length]);
 
   const currentSlide = plantGallery[activeSlide] || plantGallery[0];
 
@@ -47,6 +51,8 @@ function Manufacturing() {
                   src={slide.src}
                   alt={slide.caption}
                   className="manufacturing-slide-img"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}
