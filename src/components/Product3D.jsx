@@ -188,7 +188,7 @@ function Product3D({
           setInView(entry.isIntersecting);
         });
       },
-      { rootMargin: "420px 0px" }
+      { rootMargin: "120px 0px" }
     );
 
     observer.observe(el);
@@ -292,9 +292,9 @@ function Product3D({
     >
       {inView && !paused && (
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           shadows={{ type: THREE.PCFShadowMap }}
-          gl={{ alpha: true, antialias: true }}
+          gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
           camera={{ position: cameraPosition, fov: 38 }}
         >
           <ProductSceneContents

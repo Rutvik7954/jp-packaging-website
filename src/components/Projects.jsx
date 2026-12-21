@@ -44,7 +44,7 @@ function Projects() {
         <h2>
           Built for Real-World
           <br />
-          <span>Cargo & Handling Demands.</span>
+          <span>Cargo &amp; Handling Demands.</span>
         </h2>
         <p>
           Every corrugated structure is tailored to load shape, stacking load,

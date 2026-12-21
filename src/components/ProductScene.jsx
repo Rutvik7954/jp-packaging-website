@@ -8,6 +8,8 @@ import MainPackagingBox from "./MainPackagingBox";
 function ProductScene({ storyStateRef, interactive = true }) {
   const sceneRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
+  const isCompactViewport =
+    typeof window !== "undefined" && window.innerWidth <= 820;
 
   return (
     <div
@@ -17,7 +19,7 @@ function ProductScene({ storyStateRef, interactive = true }) {
     >
       <Canvas
         shadows={{ type: THREE.PCFShadowMap }}
-        dpr={[1, 1.5]}
+        dpr={isCompactViewport ? [1, 1.2] : [1, 1.5]}
         camera={{
           position: [0, 0.32, 7.0],
           fov: 34,
@@ -25,8 +27,9 @@ function ProductScene({ storyStateRef, interactive = true }) {
           far: 60,
         }}
         gl={{
-          antialias: true,
+          antialias: !isCompactViewport,
           alpha: true,
+          powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.0,
         }}
@@ -40,8 +43,8 @@ function ProductScene({ storyStateRef, interactive = true }) {
           intensity={2.1}
           color="#fff4e4"
           castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
+          shadow-mapSize-width={isCompactViewport ? 512 : 1024}
+          shadow-mapSize-height={isCompactViewport ? 512 : 1024}
           shadow-camera-left={-9}
           shadow-camera-right={9}
           shadow-camera-top={6}
@@ -66,7 +69,7 @@ function ProductScene({ storyStateRef, interactive = true }) {
         />
 
         {/* 100% local procedural studio reflections */}
-        <Environment frames={1} resolution={128} environmentIntensity={0.4}>
+        <Environment frames={1} resolution={64} environmentIntensity={0.4}>
           <Lightformer
             form="rect"
             intensity={2.4}

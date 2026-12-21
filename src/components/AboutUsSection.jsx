@@ -1,7 +1,20 @@
 import { SITE_DETAILS } from "../data/siteDetails";
 
+function getClientInitials(name) {
+  const words = name
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !["pvt", "ltd", "llp", "and"].includes(w.toLowerCase()));
+  if (words.length === 0) return "JP";
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+
 function AboutUsSection() {
   const { company, founder, activeClients } = SITE_DETAILS;
+  const mid = Math.ceil(activeClients.length / 2);
+  const firstRow = activeClients.slice(0, mid);
+  const secondRow = activeClients.slice(mid);
 
   return (
     <section
@@ -36,6 +49,8 @@ function AboutUsSection() {
               src={founder.photo}
               alt={founder.photoAlt}
               className="founder-photo founder-photo--portrait"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -102,15 +117,40 @@ function AboutUsSection() {
           </p>
         </div>
 
-        <div className="clients-grid">
-          {activeClients.map((clientName, idx) => (
-            <div className="client-chip-card" key={clientName}>
-              <span className="client-chip-index">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <span className="client-chip-name">{clientName}</span>
+        <div className="clients-marquee-wrapper" aria-label="Our active and repeat partners">
+          <div className="clients-marquee-row">
+            <div className="clients-marquee-track clients-marquee-track--left">
+              {[...firstRow, ...firstRow].map((clientName, idx) => (
+                <div
+                  className="client-marquee-card"
+                  key={`r1-${idx}-${clientName}`}
+                  aria-hidden={idx >= firstRow.length}
+                >
+                  <span className="client-monogram" aria-hidden="true">
+                    {getClientInitials(clientName)}
+                  </span>
+                  <span className="client-chip-name">{clientName}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <div className="clients-marquee-row">
+            <div className="clients-marquee-track clients-marquee-track--right">
+              {[...secondRow, ...secondRow].map((clientName, idx) => (
+                <div
+                  className="client-marquee-card"
+                  key={`r2-${idx}-${clientName}`}
+                  aria-hidden={idx >= secondRow.length}
+                >
+                  <span className="client-monogram" aria-hidden="true">
+                    {getClientInitials(clientName)}
+                  </span>
+                  <span className="client-chip-name">{clientName}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

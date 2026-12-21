@@ -2,24 +2,28 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PRODUCTS } from "../data/products";
 import { warmProductAssets } from "../utils/cardboardTextures";
-import { useScrollLock } from "./ScrollEffects";
+import { useScrollLock, useActiveStage } from "./ScrollEffects";
 import Product3D from "./Product3D";
 
 function Products() {
   const [inspectedProduct, setInspectedProduct] = useState(null);
   const { setScrollLocked } = useScrollLock();
+  const activeStage = useActiveStage();
+  const isProductsActive = activeStage === "products";
 
+  // Warm heavy product canvas textures only once the user reaches Products
   useEffect(() => {
+    if (!isProductsActive) return undefined;
     if (typeof window === "undefined") return undefined;
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(() => warmProductAssets(), {
-        timeout: 900,
+        timeout: 400,
       });
       return () => window.cancelIdleCallback(id);
     }
-    const timer = window.setTimeout(() => warmProductAssets(), 250);
+    const timer = window.setTimeout(() => warmProductAssets(), 100);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [isProductsActive]);
 
   // Freeze background scrolling completely while zoom modal is open
   useEffect(() => {
@@ -122,13 +126,15 @@ function Products() {
               <Product3D
                 type={product.type}
                 cameraPosition={product.cameraPosition}
-                paused={Boolean(inspectedProduct)}
+                paused={!isProductsActive || Boolean(inspectedProduct)}
                 onInspect={() => setInspectedProduct(product)}
               />
             </div>
 
             <div className="product-card-content">
-              <h3>{product.title}</h3>
+              <h3>
+                <a href={`/products/${product.slug}/`}>{product.title}</a>
+              </h3>
               <p>{product.description}</p>
               <div className="product-card-actions">
                 <button

@@ -19,6 +19,7 @@ const ScrollControlContext = createContext({
   lenis: null,
   isScrollLocked: false,
   setScrollLocked: () => {},
+  activeStage: "home",
 });
 
 export function useLenisScroll() {
@@ -27,6 +28,10 @@ export function useLenisScroll() {
 
 export function useScrollLock() {
   return useContext(ScrollControlContext);
+}
+
+export function useActiveStage() {
+  return useContext(ScrollControlContext).activeStage;
 }
 
 const NAV_ITEMS = [
@@ -55,7 +60,7 @@ function ScrollEffects({ children }) {
       const st = ScrollTrigger.getById("dieline-story");
       const progress = st ? st.progress : 0;
       const next =
-        progress >= 0.11 || window.scrollY > window.innerHeight * 0.45;
+        progress >= 0.058 || window.scrollY > window.innerHeight * 0.35;
       if (next !== pastHeroRef.current) {
         pastHeroRef.current = next;
         setShowFloatingNav(next);
@@ -189,8 +194,9 @@ function ScrollEffects({ children }) {
       lenis: lenisInstance,
       isScrollLocked,
       setScrollLocked,
+      activeStage,
     }),
-    [lenisInstance, isScrollLocked, setScrollLocked]
+    [lenisInstance, isScrollLocked, setScrollLocked, activeStage]
   );
 
   return (
