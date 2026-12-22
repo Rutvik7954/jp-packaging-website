@@ -99,7 +99,7 @@ const SHARED_STYLES = `
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2.2px;
-    color: #a77a46;
+    color: #7d5627;
     margin-bottom: 10px;
   }
   h1 {
@@ -155,7 +155,7 @@ const SHARED_STYLES = `
     border-top: 1px solid #dfd8ca;
     margin-bottom: 36px;
   }
-  .spec-item strong { display: block; font-size: 10px; letter-spacing: 2px; color: #a77a46; margin-bottom: 6px; }
+  .spec-item strong { display: block; font-size: 10px; letter-spacing: 2px; color: #7d5627; margin-bottom: 6px; }
   .spec-item span { font-size: 14px; color: #0b2742; font-weight: 600; }
   .grid {
     display: grid;
@@ -173,10 +173,10 @@ const SHARED_STYLES = `
     flex-direction: column;
     gap: 10px;
   }
-  .card-meta { font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #a77a46; }
+  .card-meta { font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #7d5627; }
   .card h2, .card h3 { font-size: 18px; color: #0b2742; line-height: 1.3; }
   .card p { font-size: 13.5px; color: #595b53; flex: 1; }
-  .card a.card-link { color: #a77a46; font-weight: 800; font-size: 12.5px; margin-top: 6px; }
+  .card a.card-link { color: #7d5627; font-weight: 800; font-size: 12.5px; margin-top: 6px; }
   .site-footer {
     background: #0d161d;
     border-top: 1px solid rgba(213, 164, 106, 0.16);
@@ -352,7 +352,7 @@ const indexHtml = renderLayout({
       <p class="lead">
         JP Packaging offers a diverse range of packaging solutions designed to meet various industry needs. Browse individual product specifications below or return to our interactive 3D showcase.
       </p>
-      <img class="hero-banner" src="/og-preview.jpg" alt="J P Packaging corrugated packaging product range" />
+      <img class="hero-banner" src="/og-preview.jpg" width="1200" height="630" fetchpriority="high" alt="J P Packaging corrugated packaging product range" />
       <div class="grid">
         ${PRODUCTS.map(
           (p) => `
@@ -466,7 +466,7 @@ for (const product of PRODUCTS) {
         <h1>${esc(product.title)}</h1>
         <p class="lead">${esc(product.description)}</p>
 
-        <img class="hero-banner" src="/og-preview.jpg" alt="${esc(product.title)} — ${esc(COMPANY.name)}" />
+        <img class="hero-banner" src="/og-preview.jpg" width="1200" height="630" fetchpriority="high" alt="${esc(product.title)} — ${esc(COMPANY.name)}" />
 
         <div class="actions">
           <a class="btn-primary" href="/#contact">Request a Quote</a>
@@ -495,7 +495,7 @@ for (const product of PRODUCTS) {
               (r) => `
             <article class="card">
               <span class="card-meta">${esc(r.number)} / ${esc(r.spec)}</span>
-              <h3><a href="/products/${esc(r.slug)}/">${esc(r.title)}</a></h3>
+              <h2><a href="/products/${esc(r.slug)}/">${esc(r.title)}</a></h2>
               <p>${esc(r.description)}</p>
               <a class="card-link" href="/products/${esc(r.slug)}/">View Details &rarr;</a>
             </article>

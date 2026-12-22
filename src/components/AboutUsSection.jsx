@@ -49,6 +49,8 @@ function AboutUsSection() {
               src={founder.photo}
               alt={founder.photoAlt}
               className="founder-photo founder-photo--portrait"
+              width="750"
+              height="1000"
               loading="lazy"
               decoding="async"
             />
