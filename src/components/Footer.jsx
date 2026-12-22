@@ -39,9 +39,13 @@ function Footer() {
 
         <div className="footer-links">
           <h4>PRODUCT RANGE</h4>
-          <a href="#products">Corrugated Rolls & Sheets</a>
-          <a href="#products">Die Cut & Partition Boxes</a>
-          <a href="#products">Brown & White Corrugated Boxes</a>
+          <a href="/products/">All Packaging Products</a>
+          <a href="/products/corrugated-rolls/">Corrugated Rolls</a>
+          <a href="/products/corrugated-boxes/">Corrugated Boxes</a>
+          <a href="/products/die-cut-boxes/">Die Cut Boxes</a>
+          <a href="/products/partition-boxes/">Partition Boxes</a>
+          <a href="/products/corrugated-sheets/">Corrugated Sheets</a>
+          <a href="/products/brown-white-boxes/">Brown &amp; White Boxes</a>
         </div>
       </div>
 
