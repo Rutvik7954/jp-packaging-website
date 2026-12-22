@@ -97,18 +97,69 @@ function ProductStageRig({
   return <group ref={spinGroupRef}>{children}</group>;
 }
 
+function ProductModelLoader({ hidden }) {
+  return (
+    <div
+      className={`product-3d-loader${hidden ? " is-hidden" : ""}`}
+      aria-hidden="true"
+    >
+      <div className="jp-cube-stage">
+        <div className="jp-cube-shadow" />
+        <div className="jp-cube-iso">
+          <div className="jp-cube-spin">
+            <div className="jp-cube-face jp-cube-face--bottom" />
+            <div className="jp-cube-face jp-cube-face--front">
+              <span className="jp-cube-mark">JP</span>
+              <div className="jp-cube-flap jp-cube-flap--outer" />
+            </div>
+            <div className="jp-cube-face jp-cube-face--back">
+              <span className="jp-cube-mark">JP</span>
+              <div className="jp-cube-flap jp-cube-flap--outer" />
+            </div>
+            <div className="jp-cube-face jp-cube-face--right">
+              <span className="jp-cube-tape" />
+              <div className="jp-cube-flap jp-cube-flap--inner" />
+            </div>
+            <div className="jp-cube-face jp-cube-face--left">
+              <span className="jp-cube-tape" />
+              <div className="jp-cube-flap jp-cube-flap--inner" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="jp-loader-meta">
+        <span className="jp-loader-label">Preparing 3D model</span>
+        <span className="jp-loader-track">
+          <span className="jp-loader-bar" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function ProductSceneContents({
   type,
   dragStateRef,
   isDraggingRef,
   zoomMultiplierRef,
   baseCameraPos,
+  onReady,
 }) {
   const materials = useMemo(() => createProductMaterialKit(), []);
+  const reportedRef = useRef(false);
 
   useEffect(() => {
     return () => materials.dispose();
   }, [materials]);
+
+  // Signal ready once the first rendered WebGL frame ticks
+  useFrame(() => {
+    if (!reportedRef.current) {
+      reportedRef.current = true;
+      onReady?.();
+    }
+  });
 
   return (
     <>
@@ -153,6 +204,7 @@ function Product3D({
 }) {
   const trackRef = useRef(null);
   const [inView, setInView] = useState(allowWheelZoom);
+  const [isModelReady, setIsModelReady] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const zoomMultiplierRef = useRef(1);
@@ -165,6 +217,12 @@ function Product3D({
     pendingDx: 0,
     pendingDy: 0,
   });
+
+  useEffect(() => {
+    if (!inView || paused) {
+      setIsModelReady(false);
+    }
+  }, [inView, paused]);
 
   useEffect(() => {
     zoomMultiplierRef.current = 1 / zoomLevel;
@@ -290,21 +348,26 @@ function Product3D({
       role="img"
       aria-label={`Interactive 3D preview of ${type}`}
     >
+      <ProductModelLoader hidden={isModelReady} />
+
       {inView && !paused && (
-        <Canvas
-          dpr={[1, 1.25]}
-          shadows={{ type: THREE.PCFShadowMap }}
-          gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
-          camera={{ position: cameraPosition, fov: 38 }}
-        >
-          <ProductSceneContents
-            type={type}
-            dragStateRef={dragStateRef}
-            isDraggingRef={isDraggingRef}
-            zoomMultiplierRef={zoomMultiplierRef}
-            baseCameraPos={cameraPosition}
-          />
-        </Canvas>
+        <div className={`product-3d-canvas-wrap${isModelReady ? " is-ready" : ""}`}>
+          <Canvas
+            dpr={[1, 1.25]}
+            shadows={{ type: THREE.PCFShadowMap }}
+            gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+            camera={{ position: cameraPosition, fov: 38 }}
+          >
+            <ProductSceneContents
+              type={type}
+              dragStateRef={dragStateRef}
+              isDraggingRef={isDraggingRef}
+              zoomMultiplierRef={zoomMultiplierRef}
+              baseCameraPos={cameraPosition}
+              onReady={() => setIsModelReady(true)}
+            />
+          </Canvas>
+        </div>
       )}
 
       <div

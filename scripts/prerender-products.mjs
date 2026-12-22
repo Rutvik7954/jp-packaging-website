@@ -191,22 +191,26 @@ const SHARED_STYLES = `
   .site-footer a { color: #d5a46a; }
 `;
 
-function renderLayout({ title, description, canonicalPath, ogType, jsonLd, body }) {
+function renderLayout({ title, description, canonicalPath, ogType, imageAlt, jsonLd, body }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171a14" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="geo.region" content="IN-GJ" />
+    <meta name="geo.placename" content="Vadodara, Gujarat" />
     <link rel="canonical" href="${esc(canonicalUrl)}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/og-preview.jpg" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content="${esc(ogType)}" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="${esc(COMPANY.name)}" />
     <meta property="og:url" content="${esc(canonicalUrl)}" />
     <meta property="og:title" content="${esc(title)}" />
@@ -215,7 +219,7 @@ function renderLayout({ title, description, canonicalPath, ogType, jsonLd, body 
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${esc(`${title} — ${COMPANY.name}`)}" />
+    <meta property="og:image:alt" content="${esc(imageAlt || `${COMPANY.name} — Corrugated Packaging Solutions`)}" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
@@ -254,29 +258,89 @@ function renderLayout({ title, description, canonicalPath, ogType, jsonLd, body 
 `;
 }
 
+const FACILITIES = [
+  '52" Heavy-Duty Corrugation Machine',
+  '55" Precision Paper Cutting Machine',
+  "Pasting Machine for Efficient Assembly",
+  "RS4 Type Combined Slotting & Rotary Machine",
+  "Single Colour-Printing Machine",
+  "Stitching Machines for Secure Fastening",
+];
+
+const STRUCTURED_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "19/A, Shah Industrial Park-2, Lamdapura Road, Manjusar, Savali",
+  addressLocality: "Vadodara",
+  addressRegion: "Gujarat",
+  addressCountry: "IN",
+};
+
+const FAQ_ITEMS = [
+  {
+    q: "Where is J P Packaging located?",
+    a: "J P Packaging is located at 19/A, Shah Industrial Park-2, Lamdapura Road, Manjusar, Savali, Vadodara, Gujarat, India.",
+  },
+  {
+    q: "What corrugated packaging products does J P Packaging manufacture?",
+    a: "We manufacture Corrugated Rolls, 3-Ply & 5-Ply Corrugated Boxes, Die Cut Corrugated Boxes, Corrugated Boxes With Partitions, Corrugated Sheets, and Brown-White Corrugated Boxes.",
+  },
+  {
+    q: "What machinery is used at J P Packaging?",
+    a: 'Our plant operates a 52" heavy-duty corrugation machine, 55" paper cutting machine, pasting machine, RS4 combined slotting and rotary machine, single colour-printing machine, and stitching machines.',
+  },
+  {
+    q: "How can I request a packaging quote?",
+    a: "Submit your requirement via the enquiry form on our website, call +91 9429318206, or email jppackaging21@gmail.com (Mon - Sat, 9:00 AM - 6:30 PM).",
+  },
+];
+
 // 1. Prerender /products/ index page
 const productsIndexDir = path.join(distDir, "products");
 fs.mkdirSync(productsIndexDir, { recursive: true });
 
 const indexHtml = renderLayout({
-  title: `Corrugated Packaging Products | ${COMPANY.name}`,
+  title: `Corrugated Packaging Products in Vadodara | ${COMPANY.name}`,
   description:
-    "Explore all six corrugated packaging formats from J P Packaging: rolls, RSC boxes, die-cut mailers, partition cartons, sheets, and brown-white boxes.",
+    "Explore six corrugated packaging formats from J P Packaging, Vadodara: rolls, RSC boxes, die-cut mailers, partition cartons, sheets & brown-white boxes.",
   canonicalPath: "/products/",
   ogType: "website",
+  imageAlt: "J P Packaging corrugated boxes, rolls, die-cut mailers, and partition dividers",
   jsonLd: {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `Products | ${COMPANY.name}`,
-    url: `${SITE_URL}/products/`,
-    description:
-      "Complete range of corrugated packaging products manufactured by J P Packaging in Vadodara, Gujarat.",
-    hasPart: PRODUCTS.map((p) => ({
-      "@type": "Product",
-      name: p.title,
-      description: p.description,
-      url: `${SITE_URL}/products/${p.slug}/`,
-    })),
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `Corrugated Packaging Products | ${COMPANY.name}`,
+        url: `${SITE_URL}/products/`,
+        inLanguage: "en-IN",
+        description:
+          "Complete range of corrugated packaging products manufactured by J P Packaging in Vadodara, Gujarat.",
+        hasPart: PRODUCTS.map((p) => ({
+          "@type": "Product",
+          name: p.title,
+          description: p.description,
+          url: `${SITE_URL}/products/${p.slug}/`,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products/` },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
   },
   body: `
     <div class="surface">
@@ -284,7 +348,7 @@ const indexHtml = renderLayout({
         <a href="/">Home</a> <span>/</span> <span>Products</span>
       </div>
       <span class="eyebrow">OUR PRODUCT LINE</span>
-      <h1>Corrugated Packaging Products</h1>
+      <h1>Corrugated Packaging Products in Vadodara</h1>
       <p class="lead">
         JP Packaging offers a diverse range of packaging solutions designed to meet various industry needs. Browse individual product specifications below or return to our interactive 3D showcase.
       </p>
@@ -301,6 +365,27 @@ const indexHtml = renderLayout({
         `
         ).join("")}
       </div>
+      <div class="spec-strip" style="margin-top:36px;margin-bottom:36px;">
+        ${FACILITIES.map(
+          (f, i) => `
+          <div class="spec-item">
+            <strong>CAPABILITY ${String(i + 1).padStart(2, "0")}</strong>
+            <span>${esc(f)}</span>
+          </div>
+        `
+        ).join("")}
+      </div>
+      <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+      <div class="grid">
+        ${FAQ_ITEMS.map(
+          (item) => `
+          <article class="card">
+            <h3>${esc(item.q)}</h3>
+            <p>${esc(item.a)}</p>
+          </article>
+        `
+        ).join("")}
+      </div>
     </div>
   `,
 });
@@ -313,29 +398,62 @@ for (const product of PRODUCTS) {
   fs.mkdirSync(productDir, { recursive: true });
 
   const related = PRODUCTS.filter((p) => p.slug !== product.slug);
+  const pageTitle =
+    product.title.length > 26
+      ? `${product.title} | ${COMPANY.name}`
+      : `${product.title} Manufacturer in Vadodara | ${COMPANY.name}`;
+  const rawDesc =
+    product.description.length > 130
+      ? product.description
+      : `${product.description} — ${COMPANY.name}, Vadodara.`;
+  const pageDesc =
+    rawDesc.length > 159
+      ? `${rawDesc.slice(0, 156).replace(/\s+\S*$/, "").replace(/[,;:\s]+$/, "")}.`
+      : rawDesc;
+
   const pageHtml = renderLayout({
-    title: `${product.title} | ${COMPANY.name}`,
-    description: product.description,
+    title: pageTitle,
+    description: pageDesc,
     canonicalPath: `/products/${product.slug}/`,
     ogType: "product",
+    imageAlt: `${product.title} (${product.spec}) — ${COMPANY.name}`,
     jsonLd: {
       "@context": "https://schema.org",
-      "@type": "Product",
-      name: product.title,
-      description: product.description,
-      category: product.spec,
-      sku: `JP-${product.number}`,
-      url: `${SITE_URL}/products/${product.slug}/`,
-      image: COMPANY.ogImage,
-      brand: {
-        "@type": "Brand",
-        name: COMPANY.name,
-      },
-      manufacturer: {
-        "@type": "Organization",
-        name: COMPANY.name,
-        address: COMPANY.address,
-      },
+      "@graph": [
+        {
+          "@type": "Product",
+          name: product.title,
+          description: product.description,
+          category: product.spec,
+          sku: `JP-${product.number}`,
+          url: `${SITE_URL}/products/${product.slug}/`,
+          image: COMPANY.ogImage,
+          brand: {
+            "@type": "Brand",
+            name: COMPANY.name,
+          },
+          manufacturer: {
+            "@type": "Organization",
+            name: COMPANY.name,
+            address: STRUCTURED_ADDRESS,
+            telephone: "+919429318206",
+            email: COMPANY.email,
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products/` },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: product.title,
+              item: `${SITE_URL}/products/${product.slug}/`,
+            },
+          ],
+        },
+      ],
     },
     body: `
       <div class="surface">
@@ -404,13 +522,21 @@ const urls = [
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
 ${urls
   .map(
     (u) => `  <url>
     <loc>${esc(u.loc)}</loc>
     <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>${u.priority}</priority>
+    <image:image>
+      <image:loc>${esc(COMPANY.ogImage)}</image:loc>
+      <image:title>${esc(COMPANY.name)} — Corrugated Packaging</image:title>
+    </image:image>
   </url>`
   )
   .join("\n")}

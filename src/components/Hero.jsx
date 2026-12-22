@@ -354,6 +354,10 @@ function Hero({
 
   return (
     <div className="dieline-experience-root">
+      <h1 className="sr-only">
+        J P Packaging — Corrugated Box Manufacturer in Vadodara, Gujarat
+      </h1>
+
       {/* Persistent full-viewport 3D Three.js RSC Box & Connected Dieline Background */}
       <div
         className={`persistent-box-backdrop${heroInteractive ? " is-interactive" : ""}`}

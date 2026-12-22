@@ -1,0 +1,21 @@
+{
+  "name": "J P Packaging — Corrugated Packaging Solutions",
+  "short_name": "J P Packaging",
+  "description": "Corrugated boxes, rolls, die-cut mailers, partition cartons, sheets, and brown-white boxes manufactured in Vadodara, Gujarat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171a14",
+  "theme_color": "#171a14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/og-preview.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg"
+    }
+  ]
+}
