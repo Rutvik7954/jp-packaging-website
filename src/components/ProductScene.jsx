@@ -15,6 +15,7 @@ function ProductScene({ storyStateRef, interactive = true }) {
     <div
       className={`hero-3d${isDragging ? " is-dragging" : ""}${interactive ? "" : " is-backdrop-passive"}`}
       ref={sceneRef}
+      role="img"
       aria-label="Interactive 3D JP Packaging corrugated cardboard box"
     >
       <Canvas

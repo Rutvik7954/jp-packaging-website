@@ -51,6 +51,8 @@ function Manufacturing() {
                   src={slide.src}
                   alt={slide.caption}
                   className="manufacturing-slide-img"
+                  width="900"
+                  height="1200"
                   loading="lazy"
                   decoding="async"
                 />
